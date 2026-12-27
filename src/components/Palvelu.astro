@@ -1,0 +1,43 @@
+---
+import Puuttuu from './Puuttuu.astro';
+import { tiedot, hintaTeksti } from '../tiedot';
+---
+<section class="palvelu" id="palvelu" aria-labelledby="palvelu-otsikko">
+  <div class="leveys palvelu-ruudukko">
+    <div class="palvelu-teksti">
+      <h2 id="palvelu-otsikko">OMA SUUNTA – <span>90 minuutin henkilökohtainen kirkastus</span></h2>
+      <p class="ingressi">Sinulle, joka tunnet kasvaneesi ulos nykyisestä työstäsi tai elämäntilanteestasi ja kaipaat selkeyttä seuraavaan vaiheeseesi.</p>
+
+      <h3>Tämä sopii sinulle, jos</h3>
+      <ul>
+        <li>olet kokenut yrittäjä, mutta vanha tapa tehdä työtä ei enää tunnu omalta</li>
+        <li>sinulla on paljon osaamista, mutta et saa sitä kunnolla käyttöön</li>
+        <li>kaipaat innostusta ja merkityksellisyyttä takaisin työhösi</li>
+        <li>et halua jatkaa samalla tavalla kuin tähän asti.</li>
+      </ul>
+
+      <h3>Tapaamisen aikana</h3>
+      <ul>
+        <li>tunnistat vahvuuksiasi ja erityisosaamistasi</li>
+        <li>näet, mikä nykyisessä tilanteessasi kaipaa muutosta</li>
+        <li>tunnistat, mikä on sinulle aidosti merkityksellistä</li>
+        <li>löydät yhden tärkeän seuraavan suunnan</li>
+        <li>muutat oivallukset konkreettisiksi askeliksi.</li>
+      </ul>
+      <p class="rauhoitus">Sinun ei tarvitse tietää etukäteen, mitä haluat tehdä seuraavaksi.</p>
+    </div>
+
+    <aside class="hinta" aria-label="Hinta ja varaaminen">
+      <p class="hinta-nimi">{tiedot.hinnanNimi}</p>
+      <p class="hinta-luku">{hintaTeksti}</p>
+      {tiedot.alvMerkinta ? <p class="hinta-alv">{tiedot.alvMerkinta}</p> : <Puuttuu>arvonlisäveromerkintä: <code>alvMerkinta</code></Puuttuu>}
+      <ul>
+        <li>Henkilökohtainen tapaaminen, {tiedot.kesto}</li>
+        <li>Oman suunnan kartta</li>
+        <li>Kolme konkreettista seuraavaa askelta</li>
+      </ul>
+      <a class="nappi" href="#varaa">Varaa oma kirkastushetkesi</a>
+      <p class="lupaus"><strong>Mitä voin luvata?</strong> Selkeyttä, uusia näkökulmia ja konkreettisen seuraavan askeleen. Yksi tapaaminen ei ratkaise koko elämää, eikä sen tarvitse.</p>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Puuttuu from './Puuttuu.astro';
+import { tiedot } from '../tiedot';
+// Oma kuva löytyy itsestään, kun se on tallennettu nimellä src/assets/oma-kuva.*
+const kuvat = import.meta.glob<{ default: ImageMetadata }>('../assets/oma-kuva.{jpg,jpeg,png,webp}', { eager: true });
+const kuva = Object.values(kuvat)[0]?.default;
+const naytaKuva = kuva || tiedot.luonnos;
+---
+<section class="minusta" id="minusta" aria-labelledby="minusta-otsikko">
+  <div class:list={['leveys', 'minusta-ruudukko', { yksin: !naytaKuva }]}>
+    {naytaKuva && (
+      <div class="muotokuva">
+        {kuva
+          ? <Picture src={kuva} formats={['webp']} widths={[480, 800, 1100]} sizes="(max-width: 700px) 100vw, 40vw" alt={tiedot.nimi ? `${tiedot.nimi}, suunnan kirkastaja` : 'Suunnan kirkastaja'} />
+          : <div class="kuvapaikka"><p>Paikka omalle kuvallesi</p><code>src/assets/oma-kuva.jpg</code></div>}
+      </div>
+    )}
+    <div class="minusta-teksti">
+      <h2 id="minusta-otsikko">{tiedot.nimi ? `Olen ${tiedot.nimi}, suunnan kirkastaja.` : 'Olen suunnan kirkastaja.'}</h2>
+      <blockquote>Uskon, ettei ihmisestä tarvitse tehdä jotakin muuta, jotta hän löytäisi oman suuntansa. Joskus tärkeintä on auttaa häntä näkemään se, mikä hänessä on jo olemassa.</blockquote>
+      <p>En tarjoa valmiita vastauksia siitä, kuka sinun pitäisi olla. Autan sinua näkemään sen, mikä on jäänyt kiireen, odotusten, epävarmuuden tai vanhojen toimintatapojen alle.</p>
+      {tiedot.tarina.map((kappale) => <p>{kappale}</p>)}
+      {!tiedot.nimi && <Puuttuu>nimesi: <code>nimi</code></Puuttuu>}
+      {tiedot.tarina.length === 0 && <Puuttuu>oma tarinasi, 2–4 lyhyttä kappaletta: <code>tarina</code>. Mikä sai sinut tekemään tätä työtä? Mistä tunnistat asiakkaasi tilanteen?</Puuttuu>}
+    </div>
+  </div>
+</section>

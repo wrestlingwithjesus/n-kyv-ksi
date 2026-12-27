@@ -1,0 +1,5 @@
+---
+/** Muistutus puuttuvasta tiedosta. Näkyy vain, kun tiedot.luonnos on true. */
+import { tiedot } from '../tiedot';
+---
+{tiedot.luonnos && <p class="puuttuu"><span>Täydennä</span> <slot /></p>}

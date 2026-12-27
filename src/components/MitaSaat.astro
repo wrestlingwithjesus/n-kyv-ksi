@@ -1,0 +1,60 @@
+---
+const tulokset = [
+  'Selkeämpi ymmärrys omista vahvuuksistasi',
+  'Uusia näkökulmia omaan tilanteeseesi',
+  'Tunnistettu tärkein kehityssuunta',
+  'Henkilökohtainen Oman suunnan kartta',
+  'Kolme konkreettista seuraavaa askelta',
+];
+const muutos = [
+  ['Osaan paljon, mutta en osaa sanoa, mikä siitä on tärkeintä.', 'Tunnistan vahvuuteni ja osaan nimetä ne.'],
+  ['Jokin tässä ei enää tunnu omalta.', 'Näen, mikä kaipaa muutosta ja minkä haluan säilyttää.'],
+  ['Seuraava vaihe odottaa, mutta en näe sen suuntaa.', 'Minulla on yksi tärkeä suunta, jota lähden seuraamaan.'],
+  ['Pitäisi varmaan tehdä jotakin.', 'Tiedän kolme seuraavaa askeltani.'],
+];
+---
+<section class="saat" aria-labelledby="saat-otsikko">
+  <div class="leveys">
+    <div class="saat-ylos">
+      <div>
+        <h2 id="saat-otsikko">Saat mukaasi kartan, et&nbsp;kasaa muistiinpanoja.</h2>
+        <ul class="tulokset">{tulokset.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <figure class="kartta">
+        <div class="kartta-paperi" role="img" aria-label="Havainnekuva Oman suunnan kartasta: vahvuuteni, minulle merkityksellistä, säilytän, päästän irti, suuntani ja kolme seuraavaa askelta">
+          <svg viewBox="0 0 480 560" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="#cdbfa5" stroke-width="1">
+              <path d="M-20 214C70 158 150 246 250 200S420 118 520 168" /><path d="M-20 238C80 186 150 270 254 224S424 146 520 196" />
+              <path d="M-20 264C88 216 152 294 258 250S428 176 520 226" /><path d="M-20 292C94 248 156 318 262 278S432 208 520 258" />
+              <path d="M-20 322C98 282 160 344 266 308S436 242 520 292" />
+            </g>
+            <path d="M58 512C120 440 40 392 150 352S330 330 300 250 352 150 396 104" fill="none" stroke="#4f6b57" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" />
+            <circle cx="404" cy="92" r="17" fill="#7d5a3c" />
+            <g fill="#4f6b57"><circle cx="93" cy="424" r="7" /><circle cx="206" cy="339" r="7" /><circle cx="306" cy="272" r="7" /></g>
+            <g class="kartta-nimi"><text x="34" y="52">Oman suunnan kartta</text></g>
+            <g class="kartta-sana">
+              <text x="36" y="104">Vahvuuteni</text><text x="36" y="164">Minulle merkityksellistä</text>
+              <text x="392" y="136">Suuntani</text>
+              <text x="112" y="430">Ensimmäinen askel</text><text x="222" y="362">Toinen askel</text><text x="324" y="280">Kolmas askel</text>
+              <text x="250" y="462">Säilytän</text><text x="250" y="516">Päästän irti</text>
+            </g>
+            <g stroke="#a99a7e" stroke-width="1"><path d="M36 126h190M36 186h170M250 484h190M250 538h190" /></g>
+          </svg>
+        </div>
+        <figcaption>Havainnekuva. Sinun karttasi täyttyy sinun sanoistasi.</figcaption>
+      </figure>
+    </div>
+    <div class="muutos">
+      <div class="muutos-otsikot"><h3>Ennen tapaamista</h3><h3>Tapaamisen jälkeen</h3></div>
+      <ul>
+        {muutos.map(([ennen, jalkeen]) => (
+          <li>
+            <p class="ennen"><span class="vain-ruudunlukija">Ennen: </span>{ennen}</p>
+            <p class="jalkeen"><span class="vain-ruudunlukija">Jälkeen: </span>{jalkeen}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="huomio">Esimerkit kuvaavat, mihin tapaamisessa pyritään. Ne eivät ole asiakkaiden kertomuksia.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import laakso from '../assets/laakso.jpg';
+import Puuttuu from './Puuttuu.astro';
+import { tiedot, hintaTeksti, varauskohde, sahkopostilinkki, puhelinlinkki } from '../tiedot';
+---
+<section class="varaa" id="varaa" aria-labelledby="varaa-otsikko">
+  <Picture src={laakso} formats={['webp']} widths={[900, 1400, 2000, 2560]} sizes="(max-width: 700px) 260vw, 100vw" quality={70} alt="" class="varaa-kuva" />
+  <div class="leveys varaa-ruudukko">
+    <div>
+      <h2 id="varaa-otsikko">Seuraava suunta ei välttämättä vaadi sinulta lisää tekemistä.</h2>
+      <p class="ingressi">Ehkä se alkaa siitä, että pysähdyt näkemään, mikä on sinulle oikeasti tärkeää.</p>
+    </div>
+    <div class="varaa-yhteys">
+      <h3>Näin pääset alkuun</h3>
+      <ol>
+        <li>Ota yhteyttä. Muutama lause tilanteestasi riittää.</li>
+        <li>Sovimme sinulle sopivan ajan.</li>
+        <li>Tapaamme, ja saat mukaasi oman karttasi.</li>
+      </ol>
+      {varauskohde
+        ? <a class="nappi vaalea" href={varauskohde}>Löydetään yhdessä sinun seuraava suuntasi</a>
+        : <Puuttuu>varauspainike tulee tähän, kun annat jonkin näistä: <code>varauslinkki</code>, <code>sahkoposti</code> tai <code>puhelin</code></Puuttuu>}
+      {(sahkopostilinkki || puhelinlinkki) && (
+        <p class="yhteystavat">
+          {sahkopostilinkki && <a href={sahkopostilinkki}>{tiedot.sahkoposti}</a>}
+          {puhelinlinkki && <a href={puhelinlinkki}>{tiedot.puhelin}</a>}
+        </p>
+      )}
+      <p class="varaa-hinta">OMA SUUNTA, {tiedot.kesto}, {hintaTeksti}</p>
+    </div>
+  </div>
+</section>

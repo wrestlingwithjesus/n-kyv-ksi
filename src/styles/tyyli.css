@@ -1,0 +1,250 @@
+@font-face { font-family: 'Newsreader Display'; src: url('../fonts/newsreader-display.woff2') format('woff2'); font-weight: 300 500; font-display: swap; }
+@font-face { font-family: 'Newsreader Display'; src: url('../fonts/newsreader-display-italic.woff2') format('woff2'); font-weight: 350; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('../fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --usva: #f3efe5;      /* lämmin luonnonvalkoinen, sama kuin hero-kuvan taivas */
+  --pellava: #e8e1d1;
+  --hiekka: #cdbfa5;
+  --metsa: #3f5c49;
+  --syva: #17241c;
+  --ruskea: #7d5a3c;
+  --muste: #202b24;
+  --himmea: #55604f;
+  --otsikko: 'Newsreader Display', Georgia, 'Times New Roman', serif;
+  --leipa: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --reuna: max(clamp(20px, 5vw, 72px), env(safe-area-inset-left, 0px));
+  --vali: clamp(76px, 10vw, 152px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--usva); color: var(--muste); font: 400 1.0625rem/1.65 var(--leipa); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-family: var(--otsikko); font-weight: 380; letter-spacing: -.018em; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.08; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .25em; }
+code { font: 500 .92em ui-monospace, 'SF Mono', Menlo, monospace; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--ruskea); outline-offset: 3px; border-radius: 3px; }
+
+.leveys { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: var(--reuna); }
+.ingressi { font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.55; }
+.vain-ruudunlukija { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ohita { position: fixed; z-index: 20; top: 8px; left: 8px; padding: 12px 18px; background: var(--syva); color: var(--usva); transform: translateY(-200%); }
+.ohita:focus { transform: none; }
+
+/* Painikkeet */
+.nappi { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 30px; border-radius: 999px; background: var(--metsa); color: #fff; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; transition: background-color .2s; }
+.nappi:hover { background: var(--syva); }
+.nappi.pieni { min-height: 46px; padding: 8px 22px; font-size: 1rem; }
+.nappi.vaalea { background: var(--usva); color: var(--syva); }
+.nappi.vaalea:hover { background: #fff; }
+.tekstilinkki { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration-thickness: 1px; }
+.tekstilinkki:hover { text-decoration-thickness: 2px; }
+.napit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; }
+
+/* Muistutus puuttuvasta tiedosta (vain luonnos) */
+.puuttuu { padding: 12px 16px; border: 1.5px dashed currentColor; border-radius: 10px; font-size: .95rem; line-height: 1.5; }
+.puuttuu span { font-weight: 700; }
+.puuttuu span::after { content: ':'; }
+
+/* Yläosa */
+.ylaosa { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; gap: clamp(18px, 2.6vw, 38px); height: 72px; margin-bottom: -72px; padding-inline: max(var(--reuna), calc((100vw - 1320px) / 2 + var(--reuna))); background: rgb(243 239 229 / .97); }
+.logo { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; font: 480 1.3rem/1 var(--otsikko); letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
+.navi { display: flex; gap: clamp(18px, 2.4vw, 34px); }
+.navi a { padding-block: 11px; font-weight: 500; font-size: 1rem; text-decoration: none; }
+.navi a:hover { text-decoration: underline; }
+.valikko { display: none; position: relative; }
+.valikko summary { display: flex; align-items: center; min-height: 46px; padding-inline: 4px; font-weight: 600; cursor: pointer; list-style: none; }
+.valikko summary::-webkit-details-marker { display: none; }
+.valikko[open] summary { text-decoration: underline; text-underline-offset: .3em; }
+.valikko nav { position: absolute; right: 0; top: 52px; display: grid; width: min(300px, 82vw); padding: 12px 24px; border-radius: 14px; background: #fbf9f3; box-shadow: 0 18px 50px rgb(23 36 28 / .22); }
+.valikko nav a { padding: 13px 0; font-weight: 500; text-decoration: none; }
+.valikko nav a + a { border-top: 1px solid var(--pellava); }
+
+/* 1 Hero */
+.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: max(100svh, 680px); overflow: clip; color: var(--syva); }
+.hero picture, .nakokulma picture, .varaa picture { position: absolute; inset: 0; z-index: -2; }
+.hero-kuva { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.hero::after { content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--syva) 96%); }
+.hero-sumu { position: absolute; z-index: -1; inset: 30% 0 0; background: linear-gradient(transparent, var(--usva) 34%, rgb(243 239 229 / .82)); opacity: 0; animation: halvene 4.5s cubic-bezier(.3, 0, .3, 1) both; }
+@keyframes halvene { from { opacity: 1; } to { opacity: 0; } }
+.hero-teksti { padding-top: clamp(112px, 15vh, 176px); }
+.hero h1 { max-width: 20.5em; font-size: clamp(2.2rem, min(4.7vw, 7.6vh), 4.3rem); line-height: 1.05; }
+.hero .ingressi { max-width: 37em; margin-top: clamp(18px, 2.6vh, 30px); }
+.hero .napit { margin-top: clamp(22px, 3.2vh, 36px); }
+.tunnuslause { margin-top: auto; padding-top: 34vh; padding-bottom: 34px; color: var(--usva); font: 420 clamp(1.05rem, 1.8vw, 1.45rem)/1.3 var(--otsikko); letter-spacing: .05em; }
+
+/* 2 Tunnista itsesi */
+.tunnista { padding-block: calc(var(--vali) * .8) var(--vali); background: var(--syva); color: #e9e5d8; }
+.tunnista-alku { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px clamp(32px, 6vw, 96px); align-items: end; }
+.tunnista-alku p + p { margin-top: 1em; }
+.tunnista-alku div { max-width: 34em; font-size: 1.125rem; }
+.ajatukset { margin-block: clamp(56px, 8vw, 112px); font: italic 350 clamp(1.7rem, 4.3vw, 3.5rem)/1.16 var(--otsikko); letter-spacing: -.01em; }
+.ajatukset li { max-width: 17em; padding-block: .34em; text-wrap: balance; }
+/* Ajatukset kirkastuvat sumusta */
+.ajatukset li:nth-child(1) { color: #82917f; }
+.ajatukset li:nth-child(2) { margin-left: 9%; color: #a5b09d; }
+.ajatukset li:nth-child(3) { margin-left: 18%; color: #cbd0bd; }
+.ajatukset li:nth-child(4) { margin-left: 27%; color: #fbf8ee; }
+.tunnista-loppu { max-width: 36em; margin-left: auto; font-size: 1.1875rem; }
+.tunnista-loppu strong { color: #fff; font-weight: 600; }
+
+/* 3 Uusi näkökulma */
+.nakokulma { position: relative; isolation: isolate; min-height: min(66vw, 1050px); overflow: clip; background: #c5c8b0; color: var(--syva); }
+.nakokulma-kuva, .varaa-kuva { width: 100%; height: 100%; object-fit: cover; }
+.nakokulma-kuva { object-position: 45% 50%; }
+.nakokulma > .leveys { display: flex; flex-direction: column; justify-content: space-between; min-height: inherit; padding-block: clamp(64px, 7vw, 110px) clamp(40px, 4vw, 64px); }
+.nakokulma h2 { max-width: 19em; }
+.nakokulma h2 span, .menetelma h2 span { display: block; }
+.nakokulma-teksti { display: grid; grid-template-columns: 1fr 1fr 1.05fr; gap: 20px clamp(28px, 4vw, 64px); margin-top: 30vw; }
+.nakokulma-teksti p { max-width: 30em; }
+.nakokulma-teksti .ydin { font: 420 clamp(1.45rem, 2.1vw, 1.85rem)/1.2 var(--otsikko); text-wrap: balance; }
+
+/* 4 Menetelmä */
+.menetelma { padding-block: var(--vali); }
+.menetelma-alku { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(36px, 5vw, 68px); }
+.menetelma-alku p { max-width: 32em; }
+.triptyykki { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(8px, 1vw, 14px); }
+.triptyykki img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.triptyykki h3 { margin-top: .42em; font: 380 clamp(2.4rem, 5vw, 4.2rem)/1 var(--otsikko); letter-spacing: -.02em; }
+.triptyykki p { max-width: 25em; padding-right: 20px; }
+.triptyykki .vaihe-ydin { margin-block: 14px 6px; font-weight: 650; font-size: 1.125rem; }
+
+/* 5 Mitä saat */
+.saat { padding-block: var(--vali); background: var(--pellava); }
+.saat-ylos { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px clamp(40px, 7vw, 120px); align-items: center; }
+.tulokset { margin-top: clamp(26px, 3vw, 44px); }
+.tulokset li { padding-block: 15px; border-top: 1px solid #c9bda3; font-size: 1.1875rem; line-height: 1.4; }
+.tulokset li:last-child { border-bottom: 1px solid #c9bda3; }
+.kartta-paperi { background: #fbf8f0; box-shadow: 0 2px 3px rgb(80 62 38 / .12), 0 28px 60px -18px rgb(80 62 38 / .34); transform: rotate(1.6deg); }
+.kartta svg { display: block; width: 100%; height: auto; }
+.kartta-nimi text { font: 420 29px var(--otsikko); fill: var(--syva); }
+.kartta-sana text { font: 500 15px var(--leipa); fill: #55452f; stroke: #fbf8f0; stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
+.kartta figcaption { margin-top: 26px; font-size: .95rem; color: #5a5341; }
+.muutos { margin-top: clamp(64px, 8vw, 116px); }
+.muutos-otsikot, .muutos li { display: grid; grid-template-columns: 1fr 1.15fr; gap: 6px clamp(28px, 5vw, 80px); }
+.muutos h3 { padding-bottom: 14px; font-weight: 650; font-size: 1.0625rem; }
+.muutos li { align-items: center; border-top: 1px solid #c9bda3; }
+.muutos li p { padding-block: 22px; line-height: 1.35; }
+.ennen { font-size: 1.0625rem; color: #655f4d; }
+.jalkeen { font: 420 clamp(1.35rem, 2.1vw, 1.75rem)/1.2 var(--otsikko); color: var(--syva); }
+.huomio { padding-top: 18px; border-top: 1px solid #c9bda3; font-size: .95rem; color: #5a5341; }
+
+/* 6 Palvelu */
+.palvelu { padding-block: var(--vali); }
+.palvelu-ruudukko { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px clamp(40px, 7vw, 112px); align-items: start; }
+.palvelu h2 span { display: block; }
+.palvelu .ingressi { max-width: 34em; margin-top: 24px; }
+.palvelu h3 { margin: 40px 0 12px; font-weight: 650; font-size: 1.1875rem; }
+.palvelu-teksti li, .hinta li { position: relative; padding: 5px 0 5px 28px; }
+.palvelu-teksti li::before, .hinta li::before { content: ''; position: absolute; left: 0; top: 1.02em; width: 14px; height: 2px; background: var(--ruskea); }
+.rauhoitus { max-width: 22em; margin-top: 40px; font: italic 350 clamp(1.4rem, 2.1vw, 1.75rem)/1.25 var(--otsikko); color: var(--metsa); }
+.hinta { position: sticky; top: 100px; padding: clamp(28px, 3.4vw, 48px); border-radius: 4px; background: var(--metsa); color: #f6f2e7; }
+.hinta-nimi { font-weight: 600; }
+.hinta-luku { margin: 16px 0 18px -.04em; font: 350 clamp(4.4rem, 8vw, 7rem)/.95 var(--otsikko); letter-spacing: -.035em; }
+.hinta ul { margin-block: 22px 28px; }
+.hinta li::before { background: var(--hiekka); }
+.hinta .nappi { width: 100%; background: var(--usva); color: var(--syva); }
+.hinta .nappi:hover { background: #fff; }
+.lupaus { margin-top: 26px; font-size: 1rem; line-height: 1.55; }
+
+/* 7 Minusta */
+.minusta { padding-bottom: var(--vali); }
+.minusta-ruudukko { display: grid; grid-template-columns: .82fr 1fr; gap: 40px clamp(40px, 7vw, 112px); align-items: center; }
+.minusta-ruudukko.yksin { grid-template-columns: minmax(0, 52rem); }
+.muotokuva img, .kuvapaikka { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.kuvapaikka { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 28px; background: linear-gradient(#ece6d8, #cfd0bd 58%, #8d9b85); color: var(--syva); }
+.kuvapaikka p { font: 420 1.6rem/1.2 var(--otsikko); }
+.minusta h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.minusta blockquote { margin-block: 26px; font: italic 350 clamp(1.5rem, 2.5vw, 2.05rem)/1.28 var(--otsikko); color: var(--metsa); }
+.minusta-teksti p { max-width: 36em; }
+.minusta-teksti p + p { margin-top: 1em; }
+
+/* 8 Kysymykset */
+.kysymykset { padding-block: var(--vali); background: var(--pellava); }
+.kysymykset-ruudukko { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px clamp(40px, 6vw, 96px); }
+.kysymykset details { border-top: 1px solid #c9bda3; }
+.kysymykset details:last-child { border-bottom: 1px solid #c9bda3; }
+.kysymykset summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 20px; font-weight: 600; font-size: 1.1875rem; line-height: 1.35; cursor: pointer; list-style: none; }
+.kysymykset summary::-webkit-details-marker { display: none; }
+.kysymykset summary::after { content: ''; flex: none; width: 10px; height: 10px; margin: -5px 5px 0 0; border: solid var(--ruskea); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.kysymykset details[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+.kysymykset details p { max-width: 38em; margin-bottom: 26px; }
+
+/* 9 Varaa */
+.varaa { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(100svh, 900px); overflow: clip; background: var(--syva); color: #fbf8ee; }
+.varaa::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(18 27 20 / .34), rgb(18 27 20 / .6) 45%, rgb(18 27 20 / .9)); }
+.varaa-ruudukko { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px clamp(40px, 7vw, 112px); align-items: end; padding-block: clamp(150px, 20vw, 300px) clamp(56px, 6vw, 96px); }
+.varaa .ingressi { max-width: 27em; margin-top: 22px; }
+.varaa h3 { margin-bottom: 14px; font-weight: 650; font-size: 1.1875rem; }
+.varaa ol { counter-reset: askel; margin-bottom: 28px; }
+.varaa ol li { counter-increment: askel; position: relative; padding: 5px 0 5px 34px; }
+.varaa ol li::before { content: counter(askel); position: absolute; left: 0; font: 420 1.4rem/1.2 var(--otsikko); }
+.yhteystavat { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.yhteystavat a { display: inline-flex; align-items: center; min-height: 46px; font-weight: 600; }
+.varaa .yhteystavat { margin-top: 12px; }
+.varaa-hinta { margin-top: 14px; }
+
+/* Alaosa */
+.alaosa { padding-block: 44px 36px; background: var(--syva); color: #d5d6c8; font-size: 1rem; --merkki-pohja: #f3efe5; --merkki-valo: #22352a; }
+.alaosa .logo { color: #fbf8ee; min-height: 46px; }
+.alaosa-ylos { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; margin-bottom: 28px; }
+.alaosa-lause { font-family: var(--otsikko); letter-spacing: .04em; }
+.alaosa summary { display: inline-flex; align-items: center; min-height: 46px; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.alaosa li { padding-block: 4px; }
+
+/* Mobiilin varauspalkki */
+.mobiilipalkki { display: none; }
+
+@media (max-width: 900px) {
+  .navi { display: none; }
+  .valikko { display: block; }
+  .tunnista-alku, .menetelma-alku, .palvelu-ruudukko, .kysymykset-ruudukko, .varaa-ruudukko { grid-template-columns: minmax(0, 1fr); }
+  .hinta { position: static; }
+  .saat-ylos { grid-template-columns: minmax(0, 1fr); }
+  .kartta { max-width: 480px; width: 100%; margin-inline: auto; }
+  .nakokulma { min-height: 0; }
+  .nakokulma-teksti { grid-template-columns: 1fr 1fr; margin-top: 44vw; }
+  .nakokulma-teksti .ydin { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+  html { scroll-padding-top: 72px; }
+  .ylaosa { height: 64px; margin-bottom: -64px; }
+  .ylaosa > .nappi { display: none; }
+  .hero { min-height: max(100svh, 700px); }
+  .hero-teksti { padding-top: 92px; }
+  .hero h1 { font-size: clamp(1.95rem, 8.9vw, 2.6rem); line-height: 1.08; text-wrap: pretty; }
+  .hero-kuva { object-position: 74% 100%; }
+  .napit { flex-direction: column; align-items: stretch; gap: 6px; }
+  .tekstilinkki { justify-content: center; }
+  .ajatukset li:nth-child(n) { margin-left: 0; }
+  .ajatukset li { padding-block: .45em; }
+  .nakokulma picture { bottom: 28%; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
+  .nakokulma-teksti { grid-template-columns: minmax(0, 1fr); margin-top: 82vw; }
+  .triptyykki { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  .triptyykki img { aspect-ratio: 5 / 4; object-position: 50% 58%; }
+  .triptyykki li picture { display: block; margin-inline: calc(var(--reuna) * -1); }
+  .muutos-otsikot { display: none; }
+  .muutos li { grid-template-columns: minmax(0, 1fr); padding-block: 20px; }
+  .muutos li p { padding-block: 0; }
+  .muutos li p span { position: static; width: auto; height: auto; clip-path: none; display: block; font: 650 .95rem/1.5 var(--leipa); letter-spacing: 0; }
+  .muutos .jalkeen { margin-top: 8px; }
+  .minusta-ruudukko { grid-template-columns: minmax(0, 1fr); }
+  .kysymykset summary { font-size: 1.0625rem; }
+  .varaa .nappi { width: 100%; }
+  .varaa-kuva { object-position: 58% 50%; }
+  .mobiilipalkki:not([hidden]) { position: fixed; z-index: 9; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--reuna) max(10px, env(safe-area-inset-bottom, 0px)); background: #fbf9f3; box-shadow: 0 -8px 30px rgb(23 36 28 / .16); }
+  .mobiilipalkki p { line-height: 1.25; }
+  .mobiilipalkki strong { display: block; font: 450 1.4rem/1.1 var(--otsikko); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

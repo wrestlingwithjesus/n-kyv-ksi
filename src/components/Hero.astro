@@ -1,0 +1,18 @@
+---
+import { Picture } from 'astro:assets';
+import metsa from '../assets/hero-sumuinen-metsa.jpg';
+---
+<section class="hero" id="alku">
+  <Picture src={metsa} formats={['webp']} widths={[900, 1400, 2000, 2560]} sizes="(max-width: 700px) 190vw, 100vw" quality={86}
+    alt="" loading="eager" fetchpriority="high" class="hero-kuva" />
+  <div class="hero-sumu" aria-hidden="true"></div>
+  <div class="leveys hero-teksti">
+    <h1>Entä jos et olekaan kadottanut suuntaasi – vaan olet kasvanut ulos siitä, joka ennen tuntui oikealta?</h1>
+    <p class="ingressi">Autan sinua tunnistamaan omat vahvuutesi, kirkastamaan sen, mikä sinulle on merkityksellistä, ja löytämään seuraavan suuntasi.</p>
+    <div class="napit">
+      <a class="nappi" href="#varaa">Varaa oma kirkastushetkesi</a>
+      <a class="tekstilinkki" href="#palvelu">Tutustu OMA SUUNTA -palveluun</a>
+    </div>
+  </div>
+  <p class="leveys tunnuslause">NÄE. KIRKASTA. LÖYDÄ OMA SUUNTASI.</p>
+</section>

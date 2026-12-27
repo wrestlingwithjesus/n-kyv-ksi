@@ -1,0 +1,84 @@
+---
+import '../styles/tyyli.css';
+import { tiedot, kysymykset } from '../tiedot';
+import naytto from '../fonts/newsreader-display.woff2?url';
+import leipa from '../fonts/hanken-grotesk.woff2?url';
+
+const otsikko = 'OMA SUUNTA – kirkasta seuraava suuntasi yrittäjänä';
+const kuvaus = `Oletko kasvanut ulos nykyisestä työstäsi? OMA SUUNTA on kokeneen yrittäjän 90 minuutin henkilökohtainen kirkastus. Saat kartan ja kolme seuraavaa askelta. ${tiedot.hinta} €.`;
+const osoite = Astro.site?.href;
+const ogKuva = Astro.site ? new URL('/og-kuva.jpg', Astro.site).href : '/og-kuva.jpg';
+
+const rakenne = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'OMA SUUNTA – 90 minuutin henkilökohtainen kirkastus',
+      description: kuvaus,
+      provider: { '@type': tiedot.nimi ? 'Person' : 'Organization', name: tiedot.nimi ?? 'OMA SUUNTA', ...(tiedot.nimi && { jobTitle: 'Suunnan kirkastaja' }) },
+      audience: { '@type': 'Audience', audienceType: 'Kokeneet yrittäjät ja asiantuntijat' },
+      offers: { '@type': 'Offer', price: tiedot.hinta, priceCurrency: 'EUR', ...(osoite && { url: `${osoite}#palvelu` }) },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: kysymykset.filter((k) => k.vastaus).map((k) => ({
+        '@type': 'Question', name: k.kysymys, acceptedAnswer: { '@type': 'Answer', text: k.vastaus },
+      })),
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{otsikko}</title>
+    <meta name="description" content={kuvaus} />
+    {tiedot.luonnos && <meta name="robots" content="noindex" />}
+    {osoite && <link rel="canonical" href={osoite} />}
+    <meta name="theme-color" content="#f3efe5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fi_FI" />
+    <meta property="og:site_name" content="OMA SUUNTA" />
+    <meta property="og:title" content={otsikko} />
+    <meta property="og:description" content={kuvaus} />
+    {osoite && <meta property="og:url" content={osoite} />}
+    <meta property="og:image" content={ogKuva} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sumuinen metsä ja teksti: Näe. Kirkasta. Löydä oma suuntasi." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={naytto} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={leipa} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(rakenne).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="ohita" href="#sisalto">Siirry sisältöön</a>
+    <slot />
+    <script>
+      // Mobiilivalikko sulkeutuu, kun linkkiä painetaan, klikataan muualle tai painetaan Esc.
+      const valikko = document.querySelector<HTMLDetailsElement>('.valikko');
+      document.addEventListener('click', (e) => {
+        const kohde = e.target as Element;
+        if (valikko?.open && (!valikko.contains(kohde) || kohde.closest('a'))) valikko.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && valikko?.open) { valikko.open = false; valikko.querySelector('summary')?.focus(); }
+      });
+
+      // Mobiilin varauspalkki näkyy vain, kun sivulla ei ole muuta varauspainiketta näkyvissä.
+      const palkki = document.querySelector<HTMLElement>('.mobiilipalkki');
+      const nakyvat = new Set<Element>();
+      const vahti = new IntersectionObserver((muutokset) => {
+        for (const m of muutokset) m.isIntersecting ? nakyvat.add(m.target) : nakyvat.delete(m.target);
+        if (palkki) palkki.hidden = nakyvat.size > 0;
+      });
+      document.querySelectorAll('.hero, .hinta, .varaa, .alaosa').forEach((o) => vahti.observe(o));
+    </script>
+  </body>
+</html>

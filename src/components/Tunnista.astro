@@ -1,0 +1,23 @@
+---
+const ajatukset = [
+  'Tätäkö haluan tehdä seuraavat vuodet?',
+  'Minussa olisi vielä paljon annettavaa.',
+  'Kaipaan jotain merkityksellisempää.',
+  'En tiedä, mihin suuntaan pitäisi seuraavaksi lähteä.',
+];
+---
+<section class="tunnista" aria-labelledby="tunnista-otsikko">
+  <div class="leveys">
+    <div class="tunnista-alku">
+      <h2 id="tunnista-otsikko">Ulkopuolelta kaikki näyttää ehkä hyvältä.</h2>
+      <div>
+        <p>Olet tehnyt paljon ja rakentanut paljon. Mutta sisälläsi tiedät, ettei nykyinen suunta enää tunnu täysin omalta.</p>
+        <p>Työ sujuu, koska osaat sen. Juuri siksi on vaikea sanoa ääneen, että jokin on muuttunut.</p>
+      </div>
+    </div>
+    <ul class="ajatukset">
+      {ajatukset.map((a) => <li>{a}</li>)}
+    </ul>
+    <p class="tunnista-loppu">Jos tunnistat itsesi, et ole aloittamassa alusta. Sinulla on jo kokemusta, osaamista ja jotakin itse rakennettua. <strong>Siitä lähdetään.</strong></p>
+  </div>
+</section>

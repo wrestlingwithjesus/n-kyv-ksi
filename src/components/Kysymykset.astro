@@ -1,0 +1,18 @@
+---
+import Puuttuu from './Puuttuu.astro';
+import { tiedot, kysymykset } from '../tiedot';
+const naytettavat = kysymykset.filter((k) => k.vastaus || tiedot.luonnos);
+---
+<section class="kysymykset" id="kysymykset" aria-labelledby="kysymykset-otsikko">
+  <div class="leveys kysymykset-ruudukko">
+    <h2 id="kysymykset-otsikko">Ehkä mietit vielä näitä</h2>
+    <div>
+      {naytettavat.map((k) => (
+        <details>
+          <summary>{k.kysymys}</summary>
+          {k.vastaus ? <p>{k.vastaus}</p> : <Puuttuu>{k.ohje}</Puuttuu>}
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

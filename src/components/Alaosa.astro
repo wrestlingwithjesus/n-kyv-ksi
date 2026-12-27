@@ -1,0 +1,32 @@
+---
+import Merkki from './Merkki.astro';
+import { tiedot } from '../tiedot';
+// CC BY-SA -lisenssi edellyttää kuvaajan mainitsemista. Poista rivi, jos vaihdat kuvan.
+const sa3 = 'https://creativecommons.org/licenses/by-sa/3.0/deed.fi';
+const sa4 = 'https://creativecommons.org/licenses/by-sa/4.0/deed.fi';
+const kuvaajat = [
+  ['Foggy Forest', 'Jake Stewart', sa3, 'CC BY-SA 3.0'],
+  ['Winter Fog', 'Daniel Vesterskov', sa3, 'CC BY-SA 3.0'],
+  ['DSC2943', 'kcpru', sa4, 'CC BY-SA 4.0'],
+  ['Salcanta, Peru', 'Life Nomadic', sa3, 'CC BY-SA 3.0'],
+];
+---
+<footer class="alaosa">
+  <div class="leveys">
+    <div class="alaosa-ylos">
+      <a class="logo" href="#alku" aria-label="OMA SUUNTA, sivun alkuun"><Merkki /><span>OMA SUUNTA</span></a>
+      <p class="alaosa-lause">NÄE. KIRKASTA. LÖYDÄ OMA SUUNTASI.</p>
+      {tiedot.some.length > 0 && <p class="yhteystavat">{tiedot.some.map((s) => <a href={s.osoite}>{s.nimi}</a>)}</p>}
+    </div>
+    <p>© {new Date().getFullYear()} {tiedot.nimi ?? 'OMA SUUNTA'}{tiedot.yTunnus && `, Y-tunnus ${tiedot.yTunnus}`}. Sivusto ei käytä evästeitä.</p>
+    <details>
+      <summary>Kuvien tekijät</summary>
+      <p>Kuvien sävyjä ja rajausta on muokattu. Muokattuja kuvia saa käyttää samalla lisenssillä.</p>
+      <ul>{kuvaajat.map(([teos, tekija, osoite, lisenssi]) => <li>{teos}, {tekija}, <a href={osoite}>{lisenssi}</a></li>)}</ul>
+    </details>
+  </div>
+</footer>
+<aside class="mobiilipalkki" aria-label="Varaa aika" hidden>
+  <p><strong>{`${tiedot.hinta}\u00a0€`}</strong> {tiedot.kesto}</p>
+  <a class="nappi pieni" href="#varaa">Varaa aika</a>
+</aside>

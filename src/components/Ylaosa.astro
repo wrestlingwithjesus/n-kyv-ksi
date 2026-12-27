@@ -1,0 +1,23 @@
+---
+import Merkki from './Merkki.astro';
+const linkit = [
+  ['#menetelma', 'Menetelmä'],
+  ['#palvelu', 'Palvelu ja hinta'],
+  ['#minusta', 'Minusta'],
+  ['#kysymykset', 'Kysymykset'],
+];
+---
+<header class="ylaosa">
+  <a class="logo" href="#alku" aria-label="OMA SUUNTA, sivun alkuun"><Merkki /><span>OMA SUUNTA</span></a>
+  <nav class="navi" aria-label="Päävalikko">
+    {linkit.map(([kohde, nimi]) => <a href={kohde}>{nimi}</a>)}
+  </nav>
+  <a class="nappi pieni" href="#varaa">Varaa aika</a>
+  <details class="valikko">
+    <summary>Valikko</summary>
+    <nav aria-label="Mobiilivalikko">
+      {linkit.map(([kohde, nimi]) => <a href={kohde}>{nimi}</a>)}
+      <a href="#varaa">Varaa oma kirkastushetkesi</a>
+    </nav>
+  </details>
+</header>
