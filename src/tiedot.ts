@@ -70,27 +70,27 @@ export const kysymykset: { kysymys: string; vastaus: string | null; ohje?: strin
   {
     kysymys: 'Kenelle OMA SUUNTA sopii?',
     vastaus:
-      'Ennen kaikkea kokeneelle yrittäjälle, joka on ammatillisessa käännekohdassa. Olet jo rakentanut jotakin, mutta vanha tapa tehdä työtä ei enää tunnu omalta. Palvelu sopii myös kokeneelle asiantuntijalle, joka on uuden vaiheen kynnyksellä.',
+      'Kokeneelle yrittäjälle, joka haluaa selkeyttää työnsä tai yrittäjyytensä seuraavaa vaihetta. Voit olla muutoksen keskellä tai haluta pysähtyä suunnittelemaan tulevaa, vaikka kaikki olisi jo hyvin.',
   },
   {
     kysymys: 'Entä jos en tiedä, mitä haluan?',
     vastaus:
-      'Silloin olet oikeassa paikassa. Sinun ei tarvitse tietää etukäteen, mitä haluat tehdä seuraavaksi. Lähdemme siitä, missä olet nyt ja mitä sinussa jo on.',
+      'Se on täysin hyvä lähtökohta. Sinun ei tarvitse tietää etukäteen, mitä haluat tehdä seuraavaksi. Tutkimme tilannettasi, osaamistasi ja mahdollisuuksiasi yhdessä.',
   },
   {
     kysymys: 'Pitääkö minun olla yrittäjä?',
     vastaus:
-      'Ei. Palvelu on suunniteltu ensisijaisesti yrittäjille, mutta sama kysymys seuraavasta suunnasta tulee vastaan myös kokeneille asiantuntijoille ja ammattilaisille.',
+      'OMA SUUNTA on suunniteltu kokeneille yrittäjille, jotka haluavat pohtia työnsä tai yrittäjyytensä seuraavaa vaihetta.',
   },
   {
     kysymys: 'Mitä 90 minuutin tapaamisessa tapahtuu?',
     vastaus:
-      'Etenemme kolmessa vaiheessa. Ensin katsomme nykyistä tilannettasi, kokemuksiasi ja vahvuuksiasi. Sitten tunnistamme, mikä on sinulle merkityksellistä ja mistä olisi aika päästää irti. Lopuksi valitsemme yhden tärkeän suunnan ja kolme konkreettista askelta.',
+      'Aloitamme nykyisestä tilanteestasi ja tavoitteestasi, tunnistamme osaamisesi ja vahvuutesi, tutkimme toiveitasi ja mahdollisuuksia sekä kirkastamme yhden lupaavan suunnan. Lopuksi muodostamme kolme konkreettista seuraavaa askelta ja sovimme ensimmäisen askeleen ajankohdan.',
   },
   {
     kysymys: 'Mitä saan tapaamisen jälkeen?',
     vastaus:
-      'Saat henkilökohtaisen Oman suunnan kartan ja kolme konkreettista seuraavaa askelta. Niihin voit palata, kun arki vie taas mukanaan.',
+      'Saat yhden sivun OMA SUUNTA -kartan, selkeämmän näkemyksen siitä, mitä haluat seuraavaksi tavoitella, yhden valitun suunnan tai lupaavan vaihtoehdon, kolme konkreettista toimenpidettä sekä ensimmäisen askeleen ja sen ajankohdan.',
   },
   {
     kysymys: 'Voiko tapaamisen toteuttaa etänä?',
@@ -100,7 +100,7 @@ export const kysymykset: { kysymys: string; vastaus: string | null; ohje?: strin
   {
     kysymys: 'Onko tämä valmennusta vai konsultointia?',
     vastaus:
-      'Tärkeintä on, mitä siinä tapahtuu. En anna valmista ratkaisua enkä kerro, kuka sinun pitäisi olla. Autan sinua näkemään omat vahvuutesi ja valitsemaan itse suunnan, joka tuntuu oikealta.',
+      'Kyse on ohjatusta kirkastusprosessista. En anna valmista ratkaisua, vaan autan sinua tunnistamaan osaamisesi, tutkimaan vaihtoehtoja ja tekemään oman perustellun valintasi.',
   },
   {
     kysymys: 'Miten varaan ajan?',
