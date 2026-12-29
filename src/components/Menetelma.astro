@@ -4,19 +4,19 @@ import nae from '../assets/menetelma-nae.jpg';
 import kirkasta from '../assets/menetelma-kirkasta.jpg';
 import suunnista from '../assets/menetelma-suunnista.jpg';
 const vaiheet = [
-  { kuva: nae, alt: 'Maisema on tiheän sumun peitossa', nimi: 'Näe', aika: '0–25 min', ydin: 'Tilanne, tavoite ja osaaminen.', 
-    teksti: 'Aloitamme siitä, missä olet nyt ja mitä haluat tapaamiselta. Tunnistamme kokemuksesi, vahvuutesi ja osaamisesi.' },
-  { kuva: kirkasta, alt: 'Sumu hälvenee, ja pelto ja vuoret alkavat erottua', nimi: 'Tutki', aika: '25–45 min', ydin: 'Toiveet ja mahdollisuudet.',
-    teksti: 'Tutkimme, mitä haluat tehdä enemmän tai vähemmän, mikä on sinulle merkityksellistä ja millaisia vaihtoehtoja edessäsi on.' },
-  { kuva: suunnista, alt: 'Tie johtaa kirkkaassa maisemassa kohti horisontin valoa', nimi: 'Suunnista', aika: '45–90 min', ydin: 'Valinta ja konkreettinen eteneminen.',
-    teksti: 'Kirkastamme yhden lupaavan suunnan, muodostamme kolme realistista seuraavaa askelta ja sovimme ensimmäisen teon ajankohdan.' },
+  { kuva: nae, alt: 'Maisema on tiheän sumun peitossa', nimi: 'Tunnista', aika: '0–25 min', ydin: 'Mistä lähdet ja mitä osaat?', 
+    teksti: 'Jäsennämme nykytilanteesi, tavoitteesi, kokemuksesi ja vahvuutesi.' },
+  { kuva: kirkasta, alt: 'Sumu hälvenee, ja pelto ja vuoret alkavat erottua', nimi: 'Tutki', aika: '25–45 min', ydin: 'Mitä vaihtoehtoja sinulla on?', 
+    teksti: 'Tarkastelemme toiveitasi ja sitä, missä voisit hyödyntää osaamistasi seuraavaksi.' },
+  { kuva: suunnista, alt: 'Tie johtaa kirkkaassa maisemassa kohti horisontin valoa', nimi: 'Valitse ja etene', aika: '45–90 min', ydin: 'Mikä on seuraava järkevä askel?', 
+    teksti: 'Kirkastamme yhden suunnan, sovimme kolme seuraavaa tekoa ja nimeämme ensimmäisen askeleen ajankohdan.' },
 ];
 ---
 <section class="menetelma" id="menetelma" aria-labelledby="menetelma-otsikko">
   <div class="leveys">
     <div class="menetelma-alku">
-      <h2 id="menetelma-otsikko"><span>90 minuuttia oman seuraavan vaiheesi äärellä.</span> <span>Selkeä rakenne, konkreettinen lopputulos.</span></h2>
-      <p>Prosessi etenee tilanteesi ymmärtämisestä mahdollisuuksien tutkimiseen ja valitun suunnan muuttamiseen teoiksi.</p>
+      <h2 id="menetelma-otsikko"><span>Miten pääset selkeämpään suuntaan?</span> <span>90 minuuttia, kolme vaihetta.</span></h2>
+      <p>Sinun ei tarvitse valmistella valmiita vastauksia. Tuon keskusteluun rakenteen, joka auttaa muuttamaan ajatukset valinnaksi ja seuraaviksi teoiksi.</p>
     </div>
     <ol class="triptyykki">
       {vaiheet.map((v) => (
