@@ -47,7 +47,7 @@ export const tiedot: Tiedot = {
   // (myös .png ja .webp käyvät). Kuva tulee sivulle itsestään.
 
   // --- PALVELU ---
-  hinta: 195, // euroa, pelkkä numero
+  hinta: 159, // euroa, pelkkä numero
   hinnanNimi: 'Pilottihinta',
   alvMerkinta: null, // vahvista kirjanpitäjältä, esim. 'Hinta sisältää arvonlisäveron.'
   kesto: '90\u00a0minuuttia',
