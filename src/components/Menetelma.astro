@@ -4,24 +4,25 @@ import nae from '../assets/menetelma-nae.jpg';
 import kirkasta from '../assets/menetelma-kirkasta.jpg';
 import suunnista from '../assets/menetelma-suunnista.jpg';
 const vaiheet = [
-  { kuva: nae, alt: 'Maisema on tiheän sumun peitossa', nimi: 'Näe', ydin: 'Tunnista, mitä sinussa jo on.',
-    teksti: 'Tutkimme nykyistä tilannettasi, kokemuksiasi, vahvuuksiasi ja mahdollisuuksiasi.' },
-  { kuva: kirkasta, alt: 'Sumu hälvenee, ja pelto ja vuoret alkavat erottua', nimi: 'Kirkasta', ydin: 'Löydä se, mikä on olennaista.',
-    teksti: 'Tunnistamme, mikä on sinulle merkityksellistä, mitä haluat säilyttää ja mistä olisi aika päästää irti.' },
-  { kuva: suunnista, alt: 'Tie johtaa kirkkaassa maisemassa kohti horisontin valoa', nimi: 'Suunnista', ydin: 'Valitse seuraava askel.',
-    teksti: 'Muodostamme sinulle selkeämmän suunnan ja kolme konkreettista seuraavaa askelta.' },
+  { kuva: nae, alt: 'Maisema on tiheän sumun peitossa', nimi: 'Näe', aika: '0–25 min', ydin: 'Tilanne, tavoite ja osaaminen.', 
+    teksti: 'Aloitamme siitä, missä olet nyt ja mitä haluat tapaamiselta. Tunnistamme kokemuksesi, vahvuutesi ja osaamisesi.' },
+  { kuva: kirkasta, alt: 'Sumu hälvenee, ja pelto ja vuoret alkavat erottua', nimi: 'Tutki', aika: '25–45 min', ydin: 'Toiveet ja mahdollisuudet.',
+    teksti: 'Tutkimme, mitä haluat tehdä enemmän tai vähemmän, mikä on sinulle merkityksellistä ja millaisia vaihtoehtoja edessäsi on.' },
+  { kuva: suunnista, alt: 'Tie johtaa kirkkaassa maisemassa kohti horisontin valoa', nimi: 'Suunnista', aika: '45–90 min', ydin: 'Valinta ja konkreettinen eteneminen.',
+    teksti: 'Kirkastamme yhden lupaavan suunnan, muodostamme kolme realistista seuraavaa askelta ja sovimme ensimmäisen teon ajankohdan.' },
 ];
 ---
 <section class="menetelma" id="menetelma" aria-labelledby="menetelma-otsikko">
   <div class="leveys">
     <div class="menetelma-alku">
-      <h2 id="menetelma-otsikko"><span>Tie on jo maisemassa.</span> <span>Se pitää vain saada näkyviin.</span></h2>
-      <p>Emme vaihda maisemaa. Katsomme sitä yhdessä niin kauan, että sumu hälvenee ja näet, mihin olet menossa.</p>
+      <h2 id="menetelma-otsikko"><span>90 minuuttia oman seuraavan vaiheesi äärellä.</span> <span>Selkeä rakenne, konkreettinen lopputulos.</span></h2>
+      <p>Prosessi etenee tilanteesi ymmärtämisestä mahdollisuuksien tutkimiseen ja valitun suunnan muuttamiseen teoiksi.</p>
     </div>
     <ol class="triptyykki">
       {vaiheet.map((v) => (
         <li>
           <Picture src={v.kuva} formats={['webp']} widths={[480, 760, 1000]} sizes="(max-width: 700px) 100vw, 33vw" quality={88} alt={v.alt} />
+          <p class="vaihe-aika">{v.aika}</p>
           <h3>{v.nimi}</h3>
           <p class="vaihe-ydin">{v.ydin}</p>
           <p>{v.teksti}</p>
