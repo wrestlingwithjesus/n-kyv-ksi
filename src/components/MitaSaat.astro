@@ -1,23 +1,23 @@
 ---
 const tulokset = [
   'Selkeämpi näkemys siitä, mitä haluat seuraavaksi tavoitella',
-  'Yksi valittu suunta tai lupaava vaihtoehto, jota tutkia',
+  'Yksi valittu suunta tai lupaava vaihtoehto, jota lähteä tutkimaan',
   'Kolme konkreettista ja realistista seuraavaa toimenpidettä',
   'Ensimmäinen askel ja ajankohta sen toteuttamiselle',
   'Yhden sivun henkilökohtainen OMA SUUNTA -kartta',
 ];
 const muutos = [
-  ['Minulla on paljon kokemusta ja osaamista.', 'Tunnistan, mitä osaamista haluan hyödyntää seuraavaksi.'],
-  ['Edessä on useita kiinnostavia mahdollisuuksia.', 'Osaan nimetä yhden suunnan, jota haluan tutkia ensin.'],
-  ['Haluan käyttää aikani ja osaamiseni tietoisesti.', 'Minulla on kolme konkreettista seuraavaa toimenpidettä.'],
-  ['Ensimmäinen askel on vielä ajatuksen tasolla.', 'Tiedän, mitä teen ensin ja milloin.'],
+  ['Osaamista ja kokemusta on kertynyt paljon.', 'Tunnistan, miten haluan hyödyntää niitä seuraavaksi.'],
+  ['Vaihtoehtoja on useita, enkä tiedä mistä aloittaa.', 'Olen valinnut yhden suunnan, jota tutkin ensin.'],
+  ['Ajatuksia on, mutta ne eivät vielä johda tekoihin.', 'Minulla on kolme seuraavaa askelta ja aika ensimmäiselle.'],
 ];
 ---
 <section class="saat" aria-labelledby="saat-otsikko">
   <div class="leveys">
     <div class="saat-ylos">
       <div>
-        <h2 id="saat-otsikko">Saat mukaasi kartan, et&nbsp;kasaa muistiinpanoja.</h2>
+        <h2 id="saat-otsikko">Mitä sinulla on kädessäsi 90 minuutin jälkeen?</h2>
+        <p>Et lähde vain keskustelun tai irrallisten muistiinpanojen kanssa. Kokoamme tapaamisen tärkeimmät oivallukset selkeäksi suunnaksi ja etenemiseksi.</p>
         <ul class="tulokset">{tulokset.map((t) => <li>{t}</li>)}</ul>
       </div>
       <figure class="kartta">
@@ -45,16 +45,16 @@ const muutos = [
       </figure>
     </div>
     <div class="muutos">
-      <div class="muutos-otsikot"><h3>Ennen tapaamista</h3><h3>Tapaamisen jälkeen</h3></div>
+      <div class="muutos-otsikot"><h3>Lähtötilanne</h3><h3>Mihin tapaamisella pyritään</h3></div>
       <ul>
         {muutos.map(([ennen, jalkeen]) => (
           <li>
-            <p class="ennen"><span class="vain-ruudunlukija">Ennen: </span>{ennen}</p>
-            <p class="jalkeen"><span class="vain-ruudunlukija">Jälkeen: </span>{jalkeen}</p>
+            <p class="ennen"><span class="vain-ruudunlukija">Lähtötilanne: </span>{ennen}</p>
+            <p class="jalkeen"><span class="vain-ruudunlukija">Tavoiteltu lopputulos: </span>{jalkeen}</p>
           </li>
         ))}
       </ul>
-      <p class="huomio">Esimerkit kuvaavat, mihin tapaamisessa pyritään. Ne eivät ole asiakkaiden kertomuksia.</p>
+      <p class="huomio">Nämä ovat tapaamisen tavoitteita, eivät lupaus tietystä liiketoiminnallisesta tuloksesta.</p>
     </div>
   </div>
 </section>
