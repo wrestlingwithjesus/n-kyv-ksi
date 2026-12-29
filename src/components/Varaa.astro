@@ -8,18 +8,19 @@ import { tiedot, hintaTeksti, varauskohde, sahkopostilinkki, puhelinlinkki } fro
   <Picture src={laakso} formats={['webp']} widths={[900, 1400, 2000, 2560]} sizes="(max-width: 700px) 260vw, 100vw" quality={70} alt="" class="varaa-kuva" />
   <div class="leveys varaa-ruudukko">
     <div>
-      <h2 id="varaa-otsikko">Seuraava suunta ei välttämättä vaadi sinulta lisää tekemistä.</h2>
-      <p class="ingressi">Ehkä se alkaa siitä, että pysähdyt näkemään, mikä on sinulle oikeasti tärkeää.</p>
+      <h2 id="varaa-otsikko">Seuraava vaihe alkaa siitä, että annat sille hetken aikaa.</h2>
+      <p class="ingressi">Pysähdy tarkastelemaan osaamistasi, toiveitasi ja mahdollisuuksiasi. Sinun ei tarvitse tietää valmiiksi, mihin olet menossa.</p>
     </div>
     <div class="varaa-yhteys">
-      <h3>Näin pääset alkuun</h3>
+      <h3>Näin OMA SUUNTA etenee</h3>
       <ol>
-        <li>Ota yhteyttä. Muutama lause tilanteestasi riittää.</li>
-        <li>Sovimme sinulle sopivan ajan.</li>
-        <li>Tapaamme, ja saat mukaasi oman karttasi.</li>
+        <li>Ota yhteyttä ja kerro lyhyesti, mitä haluat pohtia.</li>
+        <li>Sovimme sinulle sopivan 90 minuutin tapaamisen.</li>
+        <li>Kirkastamme yhden suunnan ja kolme seuraavaa askelta.</li>
+        <li>Saat mukaasi yhden sivun OMA SUUNTA -kartan.</li>
       </ol>
       {varauskohde
-        ? <a class="nappi vaalea" href={varauskohde}>Löydetään yhdessä sinun seuraava suuntasi</a>
+        ? <a class="nappi vaalea" href={varauskohde}>Ota yhteyttä ja sovitaan aika</a>
         : <Puuttuu>varauspainike tulee tähän, kun annat jonkin näistä: <code>varauslinkki</code>, <code>sahkoposti</code> tai <code>puhelin</code></Puuttuu>}
       {(sahkopostilinkki || puhelinlinkki) && (
         <p class="yhteystavat">
