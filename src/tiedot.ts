@@ -49,7 +49,7 @@ export const tiedot: Tiedot = {
   // --- PALVELU ---
   hinta: 159, // euroa, pelkkä numero
   hinnanNimi: 'Pilottihinta',
-  alvMerkinta: 'Hinta sisältää 25,5 % arvonlisäveron.'
+  alvMerkinta: 'Hinta sisältää 25,5 % arvonlisäveron.',
   kesto: '90\u00a0minuuttia',
 
   // --- YHTEYS JA VARAAMINEN ---
